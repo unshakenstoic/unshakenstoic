@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unshaken Stoic: Stoic Wisdom for Daily Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E7EAE8; --surface:#F3F5F4; --ink:#1B2427; --muted:#55646A; --accent:#2D5B55; --line:#B9C3C1;
+  --display:'Cormorant Garamond',Georgia,serif; --body:'Spectral',Georgia,serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#151B1D;--surface:#1D2528;--ink:#E4E9E7;--muted:#9AABAF;--accent:#7FB8AE;--line:#33403F;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#151B1D;--surface:#1D2528;--ink:#E4E9E7;--muted:#9AABAF;--accent:#7FB8AE;--line:#33403F;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{font-family:var(--display);font-size:1.5rem;font-weight:600;letter-spacing:.01em}
+nav a{margin-left:18px;font-size:.95rem;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
+.hero{padding:56px 0 64px}
+.quote{border-left:3px solid var(--accent);padding-left:22px;margin:0}
+.quote p{font-family:var(--display);font-weight:500;font-size:clamp(2rem,6.4vw,3.4rem);line-height:1.15;margin:0 0 18px;text-wrap:balance}
+.quote cite{font-style:normal;color:var(--muted);font-size:1rem}
+.btn{margin-top:30px;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;font:inherit;font-size:.95rem;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+section h2{font-size:2.1rem;margin-bottom:10px}
+.lead{color:var(--muted);margin:0 0 26px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{font-family:var(--display);font-size:1.45rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-family:var(--body)}
+details[open] summary::after{content:"−"}
+details p{margin:12px 0 4px}
+.practice{background:var(--surface);padding:22px;border-radius:2px}
+.practice h3{font-size:1.4rem;margin-bottom:12px}
+.check{display:flex;gap:12px;align-items:flex-start;margin:12px 0;cursor:pointer}
+.check input{margin-top:.5em;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.books{padding:0;list-style:none;margin:0}
+.books li{padding:14px 0;border-bottom:1px solid var(--line)}
+.books strong{font-family:var(--display);font-size:1.25rem}
+footer{padding:36px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){.quote p{animation:rise .7s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="brand">Unshaken Stoic</div>
+    <nav><a href="#ideas">Ideas</a><a href="#practice">Practice</a><a href="#read">Read</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <figure class="quote" aria-live="polite">
+        <p id="qtext"></p>
+        <cite id="qsrc"></cite>
+      </figure>
+      <button class="btn" id="next" type="button">Show another quote</button>
+    </div>
+
+    <section id="ideas">
+      <h2>Four ideas to start with</h2>
+      <p class="lead">Stoicism is a practical philosophy from ancient Greece and Rome. These ideas are its foundation.</p>
+      <details open><summary>Focus on what you control</summary>
+        <p>Your opinions, choices, and actions are up to you. Other people’s behavior, the weather, and the past are not. Spend your energy on the first group and accept the second.</p></details>
+      <details><summary>Imagine what could go wrong</summary>
+        <p>Stoics call this negative visualization. Picture a delay, a loss, or a setback ahead of time. You will meet it calmer, and you will value what you have more.</p></details>
+      <details><summary>Judge less, see more clearly</summary>
+        <p>Events are neutral. Distress comes from the story we attach to them. Pause before reacting and ask: what do I actually know here?</p></details>
+      <details><summary>Live by your values</summary>
+        <p>Virtue means wisdom, courage, justice, and self-discipline. For the Stoics, acting well is the only thing that fully belongs to you, and it is enough.</p></details>
+    </section>
+
+    <section id="practice">
+      <h2>A daily practice</h2>
+      <p class="lead">Five minutes, morning and evening. Tick each step as you go.</p>
+      <div class="practice">
+        <h3>Morning</h3>
+        <label class="check"><input type="checkbox"><span>Name one thing today that is outside my control.</span></label>
+        <label class="check"><input type="checkbox"><span>Imagine one likely difficulty and decide how I will respond.</span></label>
+        <label class="check"><input type="checkbox"><span>Choose one virtue to practice today.</span></label>
+      </div>
+      <div class="practice" style="margin-top:16px">
+        <h3>Evening</h3>
+        <label class="check"><input type="checkbox"><span>What did I handle well today?</span></label>
+        <label class="check"><input type="checkbox"><span>Where did I react badly, and what would I do differently?</span></label>
+        <label class="check"><input type="checkbox"><span>What will I carry into tomorrow?</span></label>
+      </div>
+    </section>
+
+    <section id="read">
+      <h2>Where to read next</h2>
+      <p class="lead">All three are old enough to have free public-domain translations online.</p>
+      <ul class="books">
+        <li><strong>Meditations</strong> by Marcus Aurelius<br>A Roman emperor’s private notes to himself. Short entries, easy to dip into.</li>
+        <li><strong>Letters from a Stoic</strong> by Seneca<br>Warm, practical letters on time, fear, grief, and friendship.</li>
+        <li><strong>Enchiridion</strong> by Epictetus<br>A brief handbook. The best place to start if you read only one.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Quotes are short paraphrases of the originals. Edit this page to make it yours.</footer>
+</div>
+
+<script>
+var quotes=[
+ ["What stands in the way becomes the way.","Marcus Aurelius, Meditations"],
+ ["Some things are up to us, and some things are not.","Epictetus, Enchiridion"],
+ ["We suffer more often in imagination than in reality.","Seneca, Letters"],
+ ["Stop arguing about what a good person is like. Be one.","Marcus Aurelius, Meditations"],
+ ["It is not that life is short. We waste much of it.","Seneca, On the Shortness of Life"],
+ ["People are disturbed less by events than by their judgments of them.","Epictetus, Enchiridion"],
+ ["You could leave life right now. Let that decide what you do and say.","Marcus Aurelius, Meditations"]
+];
+var i=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5)%quotes.length;
+function show(){
+  document.getElementById('qtext').textContent='“'+quotes[i][0]+'”';
+  document.getElementById('qsrc').textContent=quotes[i][1];
+}
+document.getElementById('next').addEventListener('click',function(){i=(i+1)%quotes.length;show()});
+show();
+</script>
+</body>
+</html>
